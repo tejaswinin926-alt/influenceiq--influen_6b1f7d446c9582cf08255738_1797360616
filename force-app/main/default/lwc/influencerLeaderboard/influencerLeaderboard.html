@@ -1,0 +1,142 @@
+
+<template>
+    <lightning-card
+        title="InfluenceIQ Leaderboard"
+        icon-name="standard:people">
+
+        <!-- FILTER SECTION -->
+        <div class="slds-p-around_medium">
+
+            <!-- Search Influencer -->
+            <lightning-input
+                type="search"
+                label="Search Influencer"
+                placeholder="Enter influencer name"
+                value={searchKey}
+                onchange={handleSearch}>
+            </lightning-input>
+
+            <!-- Niche Filter -->
+            <div class="slds-m-top_medium">
+                <lightning-combobox
+                    label="Filter by Niche"
+                    placeholder="Select Niche"
+                    value={selectedNiche}
+                    options={nicheOptions}
+                    onchange={handleNicheChange}>
+                </lightning-combobox>
+            </div>
+
+            <!-- City Filter -->
+            <div class="slds-m-top_medium">
+                <lightning-combobox
+                    label="Filter by City"
+                    placeholder="Select City"
+                    value={selectedCity}
+                    options={cityOptions}
+                    onchange={handleCityChange}>
+                </lightning-combobox>
+            </div>
+
+            <!-- Buttons -->
+            <div class="slds-m-top_medium">
+
+                <lightning-button
+                    label="Reset Filters"
+                    variant="neutral"
+                    onclick={handleReset}>
+                </lightning-button>
+
+                <lightning-button
+                    label={sortLabel}
+                    variant="brand"
+                    class="slds-m-left_small"
+                    onclick={handleSort}>
+                </lightning-button>
+
+            </div>
+
+        </div>
+
+        <!-- LOADING SPINNER -->
+        <template if:true={isLoading}>
+            <lightning-spinner
+                alternative-text="Loading influencers">
+            </lightning-spinner>
+        </template>
+
+        <!-- INFLUENCER LEADERBOARD CHART -->
+        <div class="slds-p-around_medium">
+
+            <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+                Top Influencer Leaderboard
+            </h2>
+
+            <div style="height: 400px; position: relative;">
+
+                <canvas class="chart-canvas"></canvas>
+
+            </div>
+
+        </div>
+
+        <!-- INFLUENCER RECORDS -->
+        <template if:true={hasInfluencers}>
+
+            <div class="slds-p-around_medium">
+
+                <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+                    Influencer Details
+                </h2>
+
+                <template
+                    for:each={influencers}
+                    for:item="inf">
+
+                    <div
+                        key={inf.Id}
+                        class="slds-box slds-m-bottom_small">
+
+                        <p>
+                            <strong>Influencer Name:</strong>
+                            {inf.Name}
+                        </p>
+
+                        <p>
+                            <strong>Niche:</strong>
+                            {inf.Niche__c}
+                        </p>
+
+                        <p>
+                            <strong>City:</strong>
+                            {inf.City__c}
+                        </p>
+
+                        <p>
+                            <strong>Overall Score:</strong>
+                            {inf.Overall_Score__c}
+                        </p>
+
+                    </div>
+
+                </template>
+
+            </div>
+
+        </template>
+
+        <!-- NO RECORDS MESSAGE -->
+        <template if:false={hasInfluencers}>
+
+            <template if:false={isLoading}>
+
+                <div class="slds-p-around_medium">
+                    No influencers found.
+                </div>
+
+            </template>
+
+        </template>
+
+    </lightning-card>
+</template>

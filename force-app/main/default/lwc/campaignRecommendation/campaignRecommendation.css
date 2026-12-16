@@ -1,0 +1,12 @@
+
+:host {
+    display: block;
+}
+
+lightning-card {
+    border-radius: 12px;
+}
+
+.slds-m-top_large {
+    margin-top: 24px;
+}
